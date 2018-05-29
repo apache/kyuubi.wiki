@@ -43,9 +43,9 @@ Driver: Hive JDBC (version 1.2.1.spark2)
 Transaction isolation: TRANSACTION_REPEATABLE_READ
 Beeline version 1.2.1.spark2 by Apache Hive
 ```
-Like other spark/kyuubi configuration, we can simplely put it in the connection string. And let's test with `show tables` statement.
+As same as other spark/kyuubi configurations, we can simply append it in the connection string after `#` symbol and separate it by `;` with others. And let's test with `show tables` statement.
 
-```scala
+```sql
 0: jdbc:hive2://kyuubi.server.163.org:> show tables;
 18/05/25 14:49:54 INFO KyuubiOperation: Running query 'show tables' with 3a1f0ca4-8495-4e23-aa1e-bffb202b49a5
 18/05/25 14:49:54 INFO SparkSqlParser: Parsing command: show tables
