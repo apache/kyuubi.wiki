@@ -1,6 +1,7 @@
 # 1. Introductions
 **Kyuubi** is an enhanced edition of the [Apache Spark](http://spark.apache.org)'s primordial [Thrift JDBC/ODBC Server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server). It is mainly designed for directly running SQL towards a cluster with all components including HDFS, YARN, Hive MetaStore, and itself secured.
-Recently, Kyuubi support incrementally receive partial result data from executor side. The main purpose of this feature is to reduce OutOfMemoryError risks of the Kyuubi Server itself. Kyuubi itself will somehow much more risky than Spark Thrift Server for the reason of multi SparkContext support, so it is important to add this function.
+
+Recently, Kyuubi support incrementally receive partial result data from executor side. The main purpose of this feature is to reduce OutOfMemoryError risks of the Kyuubi Server itself. Kyuubi itself will somehow much more risky than Spark Thrift Server for the reason of multi `SparkContext` support, so it is important to add this function.
 
 # 2. Configurations
 Property Name|Default Value|Description
@@ -12,25 +13,26 @@ As is shown in the above table, there is only one configuration to enable this f
 # 3. How to Configue
 
 #### 3.1 Server level scope
-`spark.kyuubi.operation.incremental.collect` is a Kyuubi type configuration which can simply treated as a Spark one [see the differences](https://yaooqinn.github.io/kyuubi/docs/configurations.html), which means that 
-1) it can be set via `--conf spark.kyuubi.operation.incremental.collect=true` with `$KYUUBI_HOME/bin/start-kyuubi.sh` script.
+The Property `spark.kyuubi.operation.incremental.collect` is a Kyuubi type configuration which can simply treated as same as a Spark one [see the differences](https://yaooqinn.github.io/kyuubi/docs/configurations.html), which means that 
+1) It can be set via `--conf spark.kyuubi.operation.incremental.collect=true` with `$KYUUBI_HOME/bin/start-kyuubi.sh` script.
 
-```
+```scala
 $KYUUBI_HOME/bin/start-kyuubi.sh \
     --master yarn \
     --deploy-mode client \
     --driver-memory 10g \
     --conf spark.kyuubi.operation.incremental.collect=true
 ```
-2) it also can be put in the properties file(`spark-defaults.conf`) used by the spark launched Kyuubi, which always can be found in the `$SPARK_HOME/conf` directory.
+2) It also can be put in the properties file(`spark-defaults.conf`) used by the spark launched Kyuubi, which always can be found in the `$SPARK_HOME/conf` directory.
 
 The way how we configure Kyuubi as above means this configuration will be spread server side to affect all `KyuubiSession` s a.k.a `HiveConnection` s.
 
-#### 3.2 Session level  scope
+#### 3.2 Session level scope
 Kyuubi also treats it as an session level configuration, so we can change it inside session without affecting others. This makes Kyuubi more flexible. We will introduce it in the following.
 
 Let's say we already have a startup Kyuubi Server.  We use beeline cli to connect and test.
-```
+
+```scala
 ~/data/apache-spark/spark-2.1.2-bin-hadoop2.7$ bin/beeline -u "jdbc:hive2://kyuubi.server.163.org:10009/;principal=hive/kyuubi.server.163.org@SERVER.163.ORG;hive.server2.proxy.user=hzyaoqin#spark.yarn.queue=default;spark.sql.haha=hehe;spark.scheduler.mode=FAIR;spark.kyuubi.operation.incremental.collect=true"
 Connecting to jdbc:hive2://kyuubi.server.163.org10009/;principal=hive/kyuubi.server.163.org@SERVER.163.ORG;hive.server2.proxy.user=hzyaoqin#spark.yarn.queue=default;spark.sql.haha=hehe;spark.scheduler.mode=FAIR;spark.kyuubi.operation.incremental.collect=true
 18/05/25 14:49:08 INFO Utils: Supplied authorities: kyuubi.server.163.org:10009
@@ -42,7 +44,8 @@ Transaction isolation: TRANSACTION_REPEATABLE_READ
 Beeline version 1.2.1.spark2 by Apache Hive
 ```
 Like other spark/kyuubi configuration, we can simplely put it in the connection string. And let's test with `show tables` statement.
-```
+
+```scala
 0: jdbc:hive2://kyuubi.server.163.org:> show tables;
 18/05/25 14:49:54 INFO KyuubiOperation: Running query 'show tables' with 3a1f0ca4-8495-4e23-aa1e-bffb202b49a5
 18/05/25 14:49:54 INFO SparkSqlParser: Parsing command: show tables
@@ -58,10 +61,12 @@ Like other spark/kyuubi configuration, we can simplely put it in the connection 
 +-----------+-----------------+--------------+--+
 4 rows selected (0.835 seconds)
 ```
+
 "KyuubiOperation: Executing query in incremental collection mode" tells us that we collect results incrementally...
 
 And than, let's test `select * from src2` statement.
-```
+
+```scala
 0: jdbc:hive2://kyuubi.server.163.org:> select * from src2;
 18/05/25 14:50:00 INFO KyuubiOperation: Running query 'select * from src2' with ca9f76f5-72f7-4c22-86cd-f31c892070c8
 18/05/25 14:50:00 INFO SparkSqlParser: Parsing command: select * from src2
@@ -130,11 +135,13 @@ And than, let's test `select * from src2` statement.
 
 As a runtime configuration, it can be set by `SetCommand` as following,
 
-```
+```scala
 set spark.kyuubi.operation.incremental.collect=false;
 ```
+
 Let's test this mode in the same beeline client.
-```
+
+```scala
 0: jdbc:hive2://hzadg-jenkins.server.163.org:> set spark.kyuubi.operation.incremental.collect=false;
 18/05/25 15:58:50 INFO KyuubiOperation: Running query 'set spark.kyuubi.operation.incremental.collect=false' with b63966a7-731c-48d6-9b99-f1a738232bb5
 18/05/25 15:58:50 INFO SparkSqlParser: Parsing command: set spark.kyuubi.operation.incremental.collect=false
@@ -146,8 +153,9 @@ Let's test this mode in the same beeline client.
 | spark.kyuubi.operation.incremental.collect  | false  |
 +---------------------------------------------+--------+--+
 ```
-As the logs shown above, we still go the incremental way. And than execute `select * from src2`.
-```
+As the logs shown above, we still go the incremental way. And than execute `select * from src2` again.
+
+```scala
 0: jdbc:hive2://kyuubi.server.163.org:> select * from src2;
 18/05/25 15:58:54 INFO KyuubiOperation: Running query 'select * from src2' with 01e00534-c927-4a45-be3b-9c0491897322
 18/05/25 15:58:54 INFO SparkSqlParser: Parsing command: select * from src2
