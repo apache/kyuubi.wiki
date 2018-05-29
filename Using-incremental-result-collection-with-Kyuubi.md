@@ -1,11 +1,9 @@
-[Kyuubi](https://github.com/yaooqinn/kyuubi)
-
 # 1. Introductions
 **Kyuubi** is an enhanced edition of the [Apache Spark](http://spark.apache.org)'s primordial [Thrift JDBC/ODBC Server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server). It is mainly designed for directly running SQL towards a cluster with all components including HDFS, YARN, Hive MetaStore, and itself secured.
 Recently, Kyuubi support incrementally receive partial result data from executor side. The main purpose of this feature is to reduce OutOfMemoryError risks of the Kyuubi Server itself. Kyuubi itself will somehow much more risky than Spark Thrift Server for the reason of multi SparkContext support, so it is important to add this function.
 
 # 2. Configurations
-Name|Default|Description
+Property Name|Default Value|Description
 ---|---|---
 `spark.kyuubi.operation.incremental.collect`|`false`|Whether to use incremental result collection from Spark executor side to Kyuubi server side.
 
