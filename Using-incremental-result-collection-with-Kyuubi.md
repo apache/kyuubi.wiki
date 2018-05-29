@@ -3,6 +3,8 @@
 
 Recently, Kyuubi support incrementally receive partial result data from executor side. The main purpose of this feature is to reduce OutOfMemoryError risks of the Kyuubi Server itself. Kyuubi itself will somehow much more risky than Spark Thrift Server for the reason of multi `SparkContext` support, so it is important to add this function.
 
+In the next sessions, we are going to show you how it works.
+
 # 2. Configurations
 Property Name|Default Value|Description
 ---|---|---
@@ -30,7 +32,8 @@ The way how we configure Kyuubi as above means this configuration will be spread
 #### 3.2 Session level scope
 Kyuubi also treats it as an session level configuration, so we can change it inside session without affecting others. This makes Kyuubi more flexible. We will introduce it in the following.
 
-Let's say we already have a startup Kyuubi Server.  We use beeline cli to connect and test.
+**Let's say we already have a startup Kyuubi Server.** Now, We use beeline cli to connect and test.
+
 
 ```scala
 ~/data/apache-spark/spark-2.1.2-bin-hadoop2.7$ bin/beeline -u "jdbc:hive2://kyuubi.server.163.org:10009/;principal=hive/kyuubi.server.163.org@SERVER.163.ORG;hive.server2.proxy.user=hzyaoqin#spark.yarn.queue=default;spark.sql.haha=hehe;spark.scheduler.mode=FAIR;spark.kyuubi.operation.incremental.collect=true"
@@ -66,7 +69,7 @@ As same as other spark/kyuubi configurations, we can simply append it in the con
 
 And than, let's test `select * from src2` statement.
 
-```scala
+```sql
 0: jdbc:hive2://kyuubi.server.163.org:> select * from src2;
 18/05/25 14:50:00 INFO KyuubiOperation: Running query 'select * from src2' with ca9f76f5-72f7-4c22-86cd-f31c892070c8
 18/05/25 14:50:00 INFO SparkSqlParser: Parsing command: select * from src2
@@ -141,7 +144,7 @@ set spark.kyuubi.operation.incremental.collect=false;
 
 Let's test this mode in the same beeline client.
 
-```scala
+```sql
 0: jdbc:hive2://hzadg-jenkins.server.163.org:> set spark.kyuubi.operation.incremental.collect=false;
 18/05/25 15:58:50 INFO KyuubiOperation: Running query 'set spark.kyuubi.operation.incremental.collect=false' with b63966a7-731c-48d6-9b99-f1a738232bb5
 18/05/25 15:58:50 INFO SparkSqlParser: Parsing command: set spark.kyuubi.operation.incremental.collect=false
@@ -155,7 +158,7 @@ Let's test this mode in the same beeline client.
 ```
 As the logs shown above, we still go the incremental way. And than execute `select * from src2` again.
 
-```scala
+```sql
 0: jdbc:hive2://kyuubi.server.163.org:> select * from src2;
 18/05/25 15:58:54 INFO KyuubiOperation: Running query 'select * from src2' with 01e00534-c927-4a45-be3b-9c0491897322
 18/05/25 15:58:54 INFO SparkSqlParser: Parsing command: select * from src2
@@ -205,3 +208,5 @@ As the logs shown above, we still go the incremental way. And than execute `sele
 # Conclusions
 
 Kyuubi now supports incremental result collection in three ways. HOPE this feature helps all of you in Spark SQL productization.
+
+***
