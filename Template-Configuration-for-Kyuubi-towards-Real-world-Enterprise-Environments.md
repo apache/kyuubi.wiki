@@ -1,4 +1,6 @@
 ```scala
+## Port to use for the block manager when a more specific setting is not provided.
+spark.blockManager.port=0
 # spark.blacklist.enabled true
 spark.blacklist.timeout 1h
 spark.blacklist.task.maxTaskAttemptsPerExecutor 1
