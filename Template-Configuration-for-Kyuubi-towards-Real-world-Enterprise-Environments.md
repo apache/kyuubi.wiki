@@ -36,9 +36,10 @@ spark.hadoop.hadoop.proxyuser.hive.groups *
 spark.hadoop.hadoop.proxyuser.hive.hosts *
 spark.hadoop.hadoop.security.authentication KERBEROS
 spark.hadoop.hive.exec.orc.split.strategy=BI
-spark.kryoserializer.buffer.max 256m
+spark.kryoserializer.buffer.max 512m
 spark.kyuubi.authentication KERBEROS
 spark.kyuubi.authorization.enabled true
+spark.kyuubi.async.exec.wait.queue.size 500
 spark.kyuubi.backend.session.idle.timeout=600min
 spark.kyuubi.frontend.bind.port=10010
 spark.kyuubi.ha.enabled true
@@ -69,6 +70,7 @@ spark.sql.statistics.fallBackToHdfs true
 spark.sql.warehouse.dir /user/warehouse
 spark.submit.deployMode client
 # spark.task.maxDirectResultSize=1k
+spark.ui.showConsoleProgress=true
 spark.yarn.access.namenodes hdfs://hz-cluster7,hdfs://hz-cluster10
 spark.yarn.am.cores 2
 spark.yarn.am.extraJavaOptions -XX:PermSize=128m -XX:MaxPermSize=128m -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution
