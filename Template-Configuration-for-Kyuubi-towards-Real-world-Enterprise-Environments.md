@@ -58,6 +58,7 @@ spark.scheduler.mode FAIR
 spark.serializer org.apache.spark.serializer.KryoSerializer
 spark.shuffle.file.buffer 64k
 spark.shuffle.io.maxRetries 30
+spark.shuffle.io.preferDirectBufs=false
 spark.shuffle.io.retryWait 20s
 spark.shuffle.registration.timeout 20000
 spark.shuffle.registration.maxAttempts 30
