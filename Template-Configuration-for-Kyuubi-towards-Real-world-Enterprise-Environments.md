@@ -41,6 +41,8 @@ spark.kyuubi.authentication KERBEROS
 spark.kyuubi.authorization.enabled true
 spark.kyuubi.async.exec.wait.queue.size 500
 spark.kyuubi.backend.session.idle.timeout=600min
+spark.kyuubi.backend.session.init.timeout=300s
+spark.kyuubi.backend.session.wait.other.times=300
 spark.kyuubi.frontend.bind.port=10010
 spark.kyuubi.ha.enabled true
 spark.kyuubi.ha.zk.namespace spark-cluster10
