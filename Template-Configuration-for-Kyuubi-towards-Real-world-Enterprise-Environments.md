@@ -45,7 +45,7 @@ spark.kryoserializer.buffer.max 512m
 spark.kyuubi.authentication KERBEROS
 spark.kyuubi.authorization.enabled true
 spark.kyuubi.async.exec.wait.queue.size 500
-spark.kyuubi.backend.session.idle.timeout=600min
+spark.kyuubi.backend.session.idle.timeout=180min
 spark.kyuubi.backend.session.init.timeout=300s
 spark.kyuubi.backend.session.wait.other.times=300
 spark.kyuubi.frontend.bind.port=10010
@@ -72,6 +72,7 @@ spark.shuffle.registration.maxAttempts 10
 spark.shuffle.service.enabled true
 spark.sql.adaptive.enabled true
 spark.sql.autoBroadcastJoinThreshold 209715200
+spark.sql.broadcastTimeout=600s
 spark.sql.crossJoin.enabled=true
 spark.sql.files.ignoreCorruptFiles=true
 spark.sql.files.ignoreMissingFiles=true
