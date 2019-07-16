@@ -17,25 +17,30 @@ spark.cleaner.periodicGC.interval 5min
 spark.driver.extraJavaOptions -XX:+PrintFlagsFinal -XX:+UnlockDiagnosticVMOptions -XX:ParGCCardsPerStrideChunk=4096 -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -XX:+CMSConcurrentMTEnabled -XX:CMSInitiatingOccupancyFraction=70 -XX:+UseCMSInitiatingOccupancyOnly -XX:+CMSClassUnloadingEnabled -XX:+CMSParallelRemarkEnabled -XX:+UseCondCardMark -XX:PermSize=1024m -XX:MaxPermSize=1024m -XX:MaxDirectMemorySize=8192m  -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./logs -XX:OnOutOfMemoryError="kill -9 %p" -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution -Xloggc:./logs/kyuubi-server-gc-%t.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=50 -XX:GCLogFileSize=5M  -XX:NewRatio=3 -Dio.netty.noPreferDirect=true -Dio.netty.recycler.maxCapacity=0
 
 spark.driver.maxResultSize 5g
-spark.driver.memory 164g
+spark.driver.memory 64g
 spark.dynamicAllocation.enabled true
 spark.dynamicAllocation.executorIdleTimeout 120s
 spark.dynamicAllocation.initialExecutors 1
-spark.dynamicAllocation.maxExecutors 100
+spark.dynamicAllocation.maxExecutors 400
 spark.dynamicAllocation.minExecutors 1
 spark.eventLog.compress false
 spark.eventLog.dir hdfs://hz-cluster7/spark2-history
 spark.eventLog.enabled false
 spark.executor.cores 4
-spark.executor.extraJavaOptions -XX:PermSize=1024m -XX:MaxPermSize=1024m -XX:MaxDirectMemorySize=4096m -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution -Dio.netty.noPreferDirect=true -Dio.netty.recycler.maxCapacity=0
+# spark.executor.extraJavaOptions -XX:PermSize=1024m -XX:MaxPermSize=1024m -XX:MaxDirectMemorySize=4096m -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution -Dio.netty.noPreferDirect=true -Dio.netty.recycler.maxCapacity=0
+spark.executor.extraJavaOptions -XX:PermSize=1024m -XX:MaxPermSize=1024m -XX:MaxDirectMemorySize=4096m -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution -Dio.netty.noPreferDirect=true -Dio.netty.recycler.maxCapacity=0 -Dio.netty.noUnsafe=true
 spark.executor.instances 1
 spark.executor.memory 20g
+spark.files.ignoreCorruptFiles=true
+spark.hadoopRDD.ignoreEmptySplits=true
 spark.hadoop.fs.file.impl.disable.cache true
 spark.hadoop.fs.hdfs.impl.disable.cache true
 spark.hadoop.hadoop.proxyuser.hive.groups *
 spark.hadoop.hadoop.proxyuser.hive.hosts *
 spark.hadoop.hadoop.security.authentication KERBEROS
 spark.hadoop.hive.exec.orc.split.strategy=BI
+spark.hadoop.mapreduce.input.fileinputformat.list-status.num-threads=4
+spark.hadoop.mapreduce.input.fileinputformat.split.minsize=268435456
 spark.kryoserializer.buffer.max 512m
 spark.kyuubi.authentication KERBEROS
 spark.kyuubi.authorization.enabled true
@@ -59,14 +64,18 @@ spark.rpc.askTimeout=600s
 spark.scheduler.mode FAIR
 spark.serializer org.apache.spark.serializer.KryoSerializer
 spark.shuffle.file.buffer 64k
-spark.shuffle.io.maxRetries 30
+spark.shuffle.io.maxRetries 10
 spark.shuffle.io.preferDirectBufs=false
-spark.shuffle.io.retryWait 20s
-spark.shuffle.registration.timeout 20000
-spark.shuffle.registration.maxAttempts 30
+spark.shuffle.io.retryWait 5s
+spark.shuffle.registration.timeout 5000
+spark.shuffle.registration.maxAttempts 10
 spark.shuffle.service.enabled true
 spark.sql.adaptive.enabled true
 spark.sql.autoBroadcastJoinThreshold 209715200
+spark.sql.crossJoin.enabled=true
+spark.sql.files.ignoreCorruptFiles=true
+spark.sql.files.ignoreMissingFiles=true
+spark.sql.hive.verifyPartitionPath=true
 spark.sql.runSQLOnFiles false
 spark.sql.shuffle.partitions 4096
 spark.sql.statistics.fallBackToHdfs true
