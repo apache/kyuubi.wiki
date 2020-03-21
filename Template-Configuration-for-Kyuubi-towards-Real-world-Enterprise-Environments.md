@@ -70,7 +70,7 @@ spark.shuffle.io.retryWait 5s
 spark.shuffle.registration.timeout 5000
 spark.shuffle.registration.maxAttempts 10
 spark.shuffle.service.enabled true
-spark.sql.adaptive.enabled true
+spark.sql.adaptive.enabled false
 spark.sql.autoBroadcastJoinThreshold 209715200
 spark.sql.broadcastTimeout=600s
 spark.sql.crossJoin.enabled=true
