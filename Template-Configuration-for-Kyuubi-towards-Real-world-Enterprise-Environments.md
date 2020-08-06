@@ -55,6 +55,8 @@ spark.kyuubi.ha.enabled true
 spark.kyuubi.ha.zk.namespace spark-cluster10
 spark.kyuubi.ha.zk.quorum hive5.jd.163.org:12181,hive6.jd.163.org:12181,azkaban9.jd.163.org:12181
 # spark.kyuubi.operation.incremental.collect=true
+spark.kyuubi.operation.incremental.rdd.partitions.limit=50
+spark.kyuubi.operation.incremental.partition.rows=20000
 spark.kyuubi.operation.result.limit=50000
 # spark.local.dir ./local
 spark.local.dir /mnt/dfs/0/kyuubi/local,/mnt/dfs/1/kyuubi/local,/mnt/dfs/2/kyuubi/local,/mnt/dfs/3/kyuubi/local,/mnt/dfs/4/kyuubi/local,/mnt/dfs/5/kyuubi/local
