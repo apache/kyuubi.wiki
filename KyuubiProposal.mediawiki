@@ -144,7 +144,9 @@ org.slf4j:slf4j-api org.slf4j:slf4j-log4j12 org.slf4j:jcl-over-slf4j
 == Git Repositories: ==
 
 https://github.com/apache/incubator-kyuubi
+
 https://github.com/apache/incubator-kyuubi-shaded
+
 https://github.com/apache/incubator-kyuubi-site
 
 == Issue Tracking ==
