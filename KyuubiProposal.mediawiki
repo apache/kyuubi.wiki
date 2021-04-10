@@ -12,7 +12,7 @@ Kyuubi provides a pure SQL gateway through Thrift JDBC/ODBC interface for end-us
 
 = Background =
 
-In typical big data production environments, especially secured ones, all bundled services manage access control lists to restricting access to authorized users. For example, Hadoop Yarn divides compute resources into Queues. With Queue ACLs, it can identify and control which users/groups can take actions on particular queues. Similarly, HDFS ACLs control access of HDFS files by providing a way to set different permissions for specific users/groups.
+In typical big data production environments, especially secured ones, all bundled services manage access control lists to restricting access to authorized users. For example, Hadoop Yarn divides compute resources into queues. With Queue ACLs, it can identify and control which users/groups can take actions on particular queues. Similarly, HDFS ACLs control access of HDFS files by providing a way to set different permissions for specific users/groups.
 
 Apache Spark is a unified analytics engine for large-scale data processing. It provides a [http://spark.apache.org/docs/latest/sql-distributed-sql-engine.html Distributed SQL Engine], a.k.a, the Spark Thrift Server(STS), designed to be seamlessly compatible with HiveServer2 and get even better performance.
 
